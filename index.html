@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry Jaani 🥺</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+width:90%;
+max-width:550px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+z-index:2;
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+color:#555;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:15px;
+margin:8px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.love{
+background:#ff4d88;
+color:white;
+}
+
+.mine{
+background:#ff85a2;
+color:white;
+}
+
+.no{
+background:#777;
+color:white;
+position:relative;
+}
+
+#hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:float 4s linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0.5);
+opacity:1;
+}
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:0;
+}
+}
+
+#resultPage{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+font-size:40px;
+font-weight:bold;
+z-index:999;
+padding:20px;
+}
+
+.sub{
+font-size:22px;
+margin-top:15px;
+}
+
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+<h1 id="title">I'm Sorry Jaani 🥺</h1>
+
+<p>
+I'm really sorry to hurt you.
+I know that I made a mistake.
+Please forgive me, that will not happen again 😔
+</p>
+
+<button class="love" onclick="showLove()">
+I love you too 😍
+</button>
+
+<button class="mine" onclick="showMine()">
+You are mine 🥰
+</button>
+
+<button class="no" id="noBtn">
+No 🙁
+</button>
+
+</div>
+
+<div id="resultPage">
+<div id="resultText"></div>
+<div class="sub">❤️ Forever & Always ❤️</div>
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Personalize
+const params = new URLSearchParams(window.location.search);
+const name = params.get('source');
+
+if(name){
+document.getElementById('title').innerHTML =
+`I'm Sorry ${name} 🥺`;
+}
+
+// Hearts animation
+function createHearts(){
+
+for(let i=0;i<100;i++){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.getElementById("hearts")
+.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+}
+
+// Love page
+function showLove(){
+
+createHearts();
+
+setTimeout(()=>{
+document.querySelector(".container").style.display="none";
+document.getElementById("resultPage").style.display="flex";
+document.getElementById("resultText").innerHTML=
+"Yay! I love you ♾❤️";
+},1000);
+}
+
+// Mine page
+function showMine(){
+
+createHearts();
+
+setTimeout(()=>{
+document.querySelector(".container").style.display="none";
+document.getElementById("resultPage").style.display="flex";
+document.getElementById("resultText").innerHTML=
+"I'm all yours 🥹";
+},1000);
+}
+
+// Runaway No button
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-100);
+s
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+</script>
+
+</body>
+</html>
